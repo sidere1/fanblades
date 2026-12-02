@@ -1,11 +1,11 @@
-import numpy as np 
-import matplotlib.pyplot as plt 
+import numpy as np
+import matplotlib.pyplot as plt
 
 
 # ============================================================
 # 7. RAPPORT TEXTE
 # ============================================================
- 
+
 def print_results(fan, results):
     print("\n========== RESULTATS BEM INVERSE ==========")
     print(f"Diametre rotor                 : {fan.diameter:.4f} m")
@@ -25,7 +25,7 @@ def print_results(fan, results):
           f"{np.max(np.abs(results['thrust_residual'])):.3e} N/m")
     print(f"Max |residu couple|            : "
           f"{np.max(np.abs(results['torque_residual'])):.3e} N.m/m")
- 
+
     print("\n r (m) | corde (mm) | theta (deg) | alpha (deg) | Re | CL | CD")
     for i in range(len(results["r"])):
         print(
@@ -37,19 +37,19 @@ def print_results(fan, results):
             f"{results['CL'][i]:.4f} | "
             f"{results['CD'][i]:.4f}"
         )
- 
- 
+
+
 # ============================================================
 # 8. VISUALISATIONS
 # ============================================================
- 
+
 def plot_results(fan, results, thickness_ratio=0.12):
     r = results["r"]
     c = results["chord"]
     theta = results["theta"]
- 
+
     fig, axes = plt.subplots(2, 2, figsize=(13, 9))
- 
+
     # Vue en plan : rayon vertical, corde tangentielle
     ax = axes[0, 0]
     ax.fill_betweenx(r, -c / 2, c / 2, alpha=0.25)
@@ -61,7 +61,7 @@ def plot_results(fan, results, thickness_ratio=0.12):
     ax.set_title("Planform simplifie de la pale")
     ax.legend()
     ax.grid(True)
- 
+
     # Corde
     ax = axes[0, 1]
     ax.plot(r, c * 1000, marker="o")
@@ -69,7 +69,7 @@ def plot_results(fan, results, thickness_ratio=0.12):
     ax.set_ylabel("Corde (mm)")
     ax.set_title("Distribution radiale de corde")
     ax.grid(True)
- 
+
     # Calage
     ax = axes[1, 0]
     ax.plot(r, theta, marker="o", label="Angle geometrique theta")
@@ -80,7 +80,7 @@ def plot_results(fan, results, thickness_ratio=0.12):
     ax.set_title("Distribution angulaire")
     ax.legend()
     ax.grid(True)
- 
+
     # Reynolds
     ax = axes[1, 1]
     ax.plot(r, results["Re"], marker="o")
@@ -88,10 +88,10 @@ def plot_results(fan, results, thickness_ratio=0.12):
     ax.set_ylabel("Reynolds")
     ax.set_title("Distribution du Reynolds")
     ax.grid(True)
- 
+
     plt.tight_layout()
     plt.show()
- 
+
     # Epaisseur indicative, selon un ratio constant
     fig, ax = plt.subplots(figsize=(8, 4.5))
     ax.plot(r, c * 1000, label="Corde")
@@ -104,8 +104,8 @@ def plot_results(fan, results, thickness_ratio=0.12):
     ax.grid(True)
     plt.tight_layout()
     plt.show()
- 
- 
+
+
 def plot_hub_tip_sections(results, thickness_ratio=0.12):
     """
     Affiche les sections de reference au premier et dernier centre de cellule.
@@ -114,7 +114,7 @@ def plot_hub_tip_sections(results, thickness_ratio=0.12):
     """
     fig, ax = plt.subplots(figsize=(8, 5))
     x = np.linspace(0.0, 1.0, 150)
- 
+
     # Distribution d'epaisseur symetrique de type NACA 00xx, approximation
     yt_unit = 5 * thickness_ratio * (
         0.2969 * np.sqrt(x)
@@ -123,23 +123,23 @@ def plot_hub_tip_sections(results, thickness_ratio=0.12):
         + 0.2843 * x**3
         - 0.1015 * x**4
     )
- 
+
     for idx, label in [(0, "Proche moyeu"), (-1, "Proche tip")]:
         chord = results["chord"][idx]
         theta = np.radians(results["theta"][idx])
- 
+
         xp = x * chord
         yp = yt_unit * chord
- 
+
         # Rotation de la section dans le plan tangentiel-axial
         x_upper = xp * np.cos(theta) - yp * np.sin(theta)
         z_upper = xp * np.sin(theta) + yp * np.cos(theta)
         x_lower = xp * np.cos(theta) + yp * np.sin(theta)
         z_lower = xp * np.sin(theta) - yp * np.cos(theta)
- 
+
         ax.plot(x_upper, z_upper, label=f"{label} - extrados")
         ax.plot(x_lower, z_lower, label=f"{label} - intrados")
- 
+
     ax.set_aspect("equal", adjustable="datalim")
     ax.set_xlabel("Direction tangentielle (m)")
     ax.set_ylabel("Direction axiale (m)")
@@ -148,5 +148,4 @@ def plot_hub_tip_sections(results, thickness_ratio=0.12):
     ax.grid(True)
     plt.tight_layout()
     plt.show()
- 
- 
+

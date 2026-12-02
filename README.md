@@ -130,6 +130,50 @@ in [`report/report.md`](report/report.md):
 - Three-dimensional flow, structural, acoustic, and installation effects are
   out of scope for now.
 
+## Development & checks
+
+Linting is handled by [ruff](https://docs.astral.sh/ruff/) and testing by
+[pytest](https://docs.pytest.org/). Both are declared in the `dev` dependency
+group.
+
+Run the checks before pushing:
+
+```bash
+uv run ruff check src tests
+uv run pytest      # also reports code coverage
+```
+
+Coverage is measured for the core BEM module (`fanblades.processing.bem_fan`)
+and printed to the terminal (`--cov-report=term-missing`). Coverage is **not**
+used as a pass/fail gate.
+
+### Pre-commit
+
+A [pre-commit](https://pre-commit.com/) configuration enforces fast static
+checks (ruff check + format) on every commit. `pytest` is intentionally **not**
+a pre-commit hook — it is slower and is run in CI on push.
+
+Install the hook once:
+
+```bash
+uv run pre-commit install
+```
+
+Run it manually at any time:
+
+```bash
+uv run pre-commit run --all-files
+```
+
+If a hook makes changes, `git commit` is blocked so you can review and re-stage
+them. A formatting hook that auto-edits files then aborts the commit; re-stage
+and commit again.
+
+### CI
+
+[GitHub Actions](.github/workflows/ci.yml) runs `ruff check` and `pytest` on
+every push to `main` and on pull requests.
+
 ## License
 
 See [LICENSE](LICENSE).

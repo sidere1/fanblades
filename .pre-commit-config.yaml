@@ -1,0 +1,14 @@
+# Pre-commit hooks — enforce fast static checks before every commit.
+# pytest is intentionally NOT here (it's slow and best run in CI on push,
+# which also gates the actual feature/Pull-Request branch).
+#
+# Install once:  uv run pre-commit install
+# Run manually:  uv run pre-commit run --all-files
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff
+        args: ["check", "--fix"]
+      - id: ruff-format
+        args: ["--line-length", "120"]

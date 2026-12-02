@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from fanblades.processing.bem_fan import Fan, PolarDatabase, optimize_for_power
-from fanblades.visu.visu import print_results, plot_results, plot_hub_tip_sections
+from fanblades.visu.visu import plot_hub_tip_sections, plot_results, print_results
 
 # Repository root = three levels above this file:
 #   src/fanblades/main.py -> src/fanblades -> src -> <repo root>

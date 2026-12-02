@@ -22,5 +22,39 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "pre-commit>=4.0.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
     "spyder-kernels>=3.1.7",
 ]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = [
+    "E",  # pycodestyle errors
+    "W",  # pycodestyle warnings
+    "F",  # pyflakes
+    "I",  # isort
+    "B",  # flake8-bugbear
+    "UP", # pyupgrade
+    "N",  # pep8-naming
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Matplotlib backends are imported for their side effects.
+"src/fanblades/visu/visu.py" = ["I001"]
+# Core BEM module uses standard aerodynamic notation where case is meaningful:
+# Re (Reynolds), R (radius), Rh (hub radius), B (blades), F_tip/f_tip (Prandtl
+# factor vs. its exponential argument). Skip the pep8-naming rules here.
+"src/fanblades/processing/bem_fan.py" = ["N802", "N803", "N806"]
+# Test names may reference aerodynamic symbols (e.g. `Re`).
+"tests/*.py" = ["N802", "N803", "N806"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --cov=fanblades.processing.bem_fan --cov-report=term-missing"
+
