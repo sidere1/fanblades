@@ -140,12 +140,14 @@ Run the checks before pushing:
 
 ```bash
 uv run ruff check src tests
-uv run pytest      # also reports code coverage
+uv run pytest
+uv run pytest --cov=fanblades.processing.bem_fan --cov-report=term-missing  # coverage (local only)
 ```
 
-Coverage is measured for the core BEM module (`fanblades.processing.bem_fan`)
-and printed to the terminal (`--cov-report=term-missing`). Coverage is **not**
-used as a pass/fail gate.
+Coverage is **optional and local only**: measuring it requires the explicit
+`--cov` flags above and it is **not** run or gated in CI. When enabled, it
+covers just the core BEM module (`fanblades.processing.bem_fan`) and prints the
+percentage plus missing lines to the terminal.
 
 ### Pre-commit
 

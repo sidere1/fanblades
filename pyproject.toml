@@ -56,5 +56,8 @@ select = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q --cov=fanblades.processing.bem_fan --cov-report=term-missing"
+# Coverage is opt-in (local only) and not part of the default run. Run
+# `uv run pytest --cov=fanblades.processing.bem_fan --cov-report=term-missing`
+# to measure it on demand.
+addopts = "-q"
 

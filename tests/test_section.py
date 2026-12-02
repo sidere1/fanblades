@@ -48,7 +48,7 @@ def test_calculate_section_respects_vi(tmp_path):
 
 
 def test_calculate_rotor_returns_member_arrays(tmp_path):
-    fan = Fan()
+    fan = Fan(n_sections=8)
     polar = wide_polar(tmp_path)
     res = calculate_rotor(0.5, fan, polar)
 
