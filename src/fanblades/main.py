@@ -1,21 +1,25 @@
-import os
-os.chdir('/home/silouane/Documents/fanblades/')
-import sys 
-print(sys.executable)
-print(sys.path)
-import numpy as np
+from pathlib import Path
 
 from fanblades.processing.bem_fan import Fan, PolarDatabase, optimize_for_power
 from fanblades.visu.visu import print_results, plot_results, plot_hub_tip_sections
 
-if __name__ == "__main__":
+# Repository root = three levels above this file:
+#   src/fanblades/main.py -> src/fanblades -> src -> <repo root>
+DATA_FILE = Path(__file__).resolve().parents[2] / "data" / "polar_naca.csv"
+
+
+def main() -> None:
     fan = Fan()
     fan.validate()
- 
-    polar = PolarDatabase("data/polar_naca.csv")
- 
+
+    polar = PolarDatabase(DATA_FILE)
+
     results = optimize_for_power(fan, polar)
- 
+
     print_results(fan, results)
     plot_results(fan, results)
     plot_hub_tip_sections(results)
+
+
+if __name__ == "__main__":
+    main()
